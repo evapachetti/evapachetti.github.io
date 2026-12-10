@@ -1,1 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eva Pachetti | Machine Learning Engineer & PhD</title>
+<meta name="description" content="Eva Pachetti is a Machine Learning Engineer with a PhD in Information Engineering, developing AI tools for medical image analysis.">
+<meta property="og:title" content="Eva Pachetti | Machine Learning Engineer & PhD">
+<meta property="og:description" content="AI tools for medical image analysis. Few-shot learning, generative models, and deployed deep learning in healthcare.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231F4E79'/><text x='50' y='67' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>EP</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f7fb;
+    --text: #1a1a1a;
+    --muted: #596270;
+    --accent: #1f4e79;
+    --accent-soft: #dce6f0;
+    --line: #e1e7ee;
+    --hero-bg: #1f4e79;
+    --hero-text: #ffffff;
+    --hero-muted: #dce6f0;
+    --btn-bg: #ffffff;
+    --btn-text: #1f4e79;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1722;
+      --surface: #16212f;
+      --text: #e8edf3;
+      --muted: #9aa7b8;
+      --accent: #7fb2e5;
+      --accent-soft: #223449;
+      --line: #25354a;
+      --hero-bg: #16304a;
+      --hero-text: #ffffff;
+      --hero-muted: #c3d3e4;
+      --btn-bg: #ffffff;
+      --btn-text: #16304a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Calibri, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 22px; }
 
+  /* Hero */
+  header.hero { background: var(--hero-bg); color: var(--hero-text); padding: 56px 0 48px; }
+  .hero-inner { display: flex; gap: 36px; align-items: center; }
+  .photo {
+    flex: 0 0 auto; width: 176px; height: 176px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.85); overflow: hidden; position: relative;
+    background: rgba(255,255,255,.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 54px; font-weight: 700; letter-spacing: 2px; color: #fff;
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero h1 { margin: 0; font-size: 2.6rem; letter-spacing: .12em; line-height: 1.1; }
+  .hero .role { margin: 8px 0 0; font-size: 1.2rem; color: var(--hero-muted); }
+  .hero .tagline { margin: 14px 0 22px; max-width: 520px; color: var(--hero-text); opacity: .95; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 9px 18px; border-radius: 999px; text-decoration: none;
+    font-size: .95rem; font-weight: 600; border: 2px solid #fff; color: #fff;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); }
+  .btn.primary { background: var(--btn-bg); color: var(--btn-text); }
+  .btn.primary:hover { background: #eef3f8; }
+
+  /* Sections */
+  section { padding: 38px 0 6px; }
+  h2 {
+    margin: 0 0 18px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .16em;
+    color: var(--accent); padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+
+  .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 6px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card strong { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.2; }
+  .card span { font-size: .92rem; color: var(--muted); }
+
+  .item { margin-bottom: 22px; }
+  .item-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .item-head h3 { margin: 0; font-size: 1.08rem; }
+  .item-head h3 .org { color: var(--accent); }
+  .date { color: var(--muted); font-style: italic; font-size: .93rem; white-space: nowrap; }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--accent); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .tags span { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 13px; font-size: .9rem; font-weight: 600; }
+  .skill-row { margin-bottom: 8px; }
+  .skill-row b { color: var(--accent); }
+
+  .pubs { list-style: none; padding: 0; }
+  .pubs li { padding: 12px 0; border-bottom: 1px solid var(--line); margin: 0; }
+  .pubs li:last-child { border-bottom: none; }
+  .pubs .title { font-weight: 600; }
+  .pubs .venue { color: var(--muted); font-size: .94rem; }
+  .pubs .me { font-weight: 700; }
+
+  .contact { text-align: center; padding: 26px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .contact .btn { color: var(--accent); border-color: var(--accent); }
+  .contact .btn:hover { background: var(--accent-soft); }
+  .contact .btns { justify-content: center; }
+
+  footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 34px 0 40px; }
+
+  @media (max-width: 680px) {
+    .hero-inner { flex-direction: column; text-align: center; }
+    .hero .tagline { margin-left: auto; margin-right: auto; }
+    .btns { justify-content: center; }
+    .hero h1 { font-size: 2.1rem; }
+    .highlights { grid-template-columns: 1fr; }
+    .date { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="photo" aria-label="Photo of Eva Pachetti">
+      EP
+      <!-- Put your photo in the same folder and name it photo.jpg -->
+      <img src="photo.jpg" alt="Eva Pachetti" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <h1>EVA PACHETTI</h1>
+      <p class="role">PhD · Machine Learning Engineer</p>
+      <p class="tagline">I develop AI tools for medical image analysis, from research on few-shot learning and generative models to deep learning products used in clinical workflows.</p>
+      <div class="btns">
+        <a class="btn primary" href="Eva_Pachetti_CV.pdf" download>Download CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=1e8A5YIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/eva-pachetti/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/evapachetti" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I am a Machine Learning Engineer with a PhD in Information Engineering and industry experience developing and deploying deep learning models for medical imaging, now running in three commercial products. My PhD research focused on few-shot learning, diffusion-based generative models, and self-supervised learning, with 8 publications and preprints.</p>
+    <p>I enjoy working where machine learning, product, and clinical practice meet, turning medical needs into working solutions.</p>
+    <div class="highlights">
+      <div class="card"><strong>3</strong><span>commercial products powered by my models</span></div>
+      <div class="card"><strong>8</strong><span>publications and preprints</span></div>
+      <div class="card"><strong>PhD</strong><span>Information Engineering, University of Pisa</span></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <h3>Machine Learning Engineer · <span class="org">mediaire</span></h3>
+        <span class="date">2024 – Present</span>
+      </div>
+      <div class="muted">Berlin, Germany (full-remote)</div>
+      <ul>
+        <li>Developed and deployed deep learning models for disease detection and segmentation in <b>three mediaire products</b>, now in use by customers.</li>
+        <li>Worked with ML engineers, product owners, and clinical experts to translate medical requirements into technical solutions.</li>
+        <li>Coordinated an industry-academic partnership with the University of Magdeburg, resulting in a <b>microbleeds detection prototype</b>.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3>Graduate Fellow · <span class="org">National Research Council (CNR)</span></h3>
+        <span class="date">2021 – 2024</span>
+      </div>
+      <div class="muted">Pisa, Italy</div>
+      <ul>
+        <li>Researched few-shot learning and diffusion-based generative AI for medical imaging.</li>
+        <li><b>ProCAncer-I (EU H2020):</b> cleaned datasets, trained, evaluated, and delivered prostate cancer classification models with medical and technical experts from several European research centers.</li>
+        <li><b>NINA Center:</b> developed a classification tool for neonatal resuscitation equipment to support clinicians in emergency scenarios.</li>
+        <li><b>Careggi Hospital:</b> built a prostate cancer classification model on a dataset acquired ad hoc from the hospital’s radiologists.</li>
+        <li>Contributed to the EU H2020 TAILOR and Tuscany Region NAVIGATOR projects.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <h3>Visiting Student · <span class="org">University of Edinburgh</span></h3>
+        <span class="date">2023</span>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-head">
+        <h3>Research Intern · <span class="org">National Research Council (CNR)</span></h3>
+        <span class="date">2020 – 2021</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Selected publications</h2>
+    <ul class="pubs">
+      <li>
+        <div class="title">A systematic review of few-shot learning in medical imaging</div>
+        <div class="venue"><span class="me">Pachetti, E.</span> &amp; Colantonio, S. · <i>Artificial Intelligence in Medicine</i>, 2024</div>
+      </li>
+      <li>
+        <div class="title">Few-Shot Conditional Learning: Automatic and Reliable Device Classification for Medical Test Equipment</div>
+        <div class="venue"><span class="me">Pachetti, E.*</span>, Del Corso, G.*, Bardelli, S.* &amp; Colantonio, S. · <i>Journal of Imaging</i>, 2024</div>
+      </li>
+      <li>
+        <div class="title">Seeing More with Less: Meta-learning and Diffusion Models for Tumor Characterization in Low-Data Settings</div>
+        <div class="venue"><span class="me">Pachetti, E.</span> &amp; Colantonio, S. · <i>MICCAI Workshop on Cancer Prevention through Early Detection</i>, 2024</div>
+      </li>
+      <li>
+        <div class="title">Hallucinating for Diagnosing: One-Shot Medical Image Classification Leveraging Score-Based Generative Models</div>
+        <div class="venue"><span class="me">Pachetti, E.</span> &amp; Colantonio, S. · <i>Medical Imaging with Deep Learning</i>, 2024</div>
+      </li>
+      <li>
+        <div class="title">Boosting Few-Shot Learning with Disentangled Self-Supervised Learning and Meta-Learning for Medical Image Classification</div>
+        <div class="venue"><span class="me">Pachetti, E.</span>, Tsaftaris, S. A. &amp; Colantonio, S. · <a href="https://arxiv.org/abs/2403.17530" target="_blank" rel="noopener">arXiv:2403.17530</a>, 2024</div>
+      </li>
+      <li>
+        <div class="title">Causality-Driven One-Shot Learning for Prostate Cancer Grading from MRI</div>
+        <div class="venue"><span class="me">Pachetti, E.*</span>, Carloni, G.* &amp; Colantonio, S. · <i>IEEE/CVF International Conference on Computer Vision</i>, 2023</div>
+      </li>
+    </ul>
+    <p class="muted" style="font-size:.9rem">* Equal contribution. <a href="https://scholar.google.com/citations?user=1e8A5YIAAAAJ&hl=en" target="_blank" rel="noopener">See the full list on Google Scholar →</a></p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="tags">
+      <span>Deep learning</span><span>Few-shot &amp; meta-learning</span><span>Generative models</span>
+      <span>Self-supervised learning</span><span>Computer vision</span><span>Medical image analysis</span>
+    </div>
+    <div class="skill-row"><b>Programming:</b> Python, MATLAB, Java, SQL</div>
+    <div class="skill-row"><b>Libraries:</b> PyTorch, scikit-learn, SimpleITK, Pandas</div>
+    <div class="skill-row"><b>Tools:</b> Docker, Git, AWS, Bash, MongoDB, ClearML</div>
+    <div class="skill-row"><b>Compute:</b> NVIDIA HPC systems, cloud-based HPC systems, Leonardo supercomputer</div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-head"><h3>PhD in Information Engineering · <span class="org">University of Pisa</span></h3><span class="date">2021 – 2024</span></div>
+      <div class="muted">Thesis: Few-Shot Learning in Medical Imaging: Bridging the Data Gap in the Deep Learning Era</div>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>MSc in Biomedical Engineering · <span class="org">University of Pisa</span></h3><span class="date">2018 – 2021</span></div>
+      <div class="muted">110/110 with honors</div>
+    </div>
+    <div class="item">
+      <div class="item-head"><h3>BSc in Biomedical Engineering · <span class="org">University of Pisa</span></h3><span class="date">2014 – 2018</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <div class="contact">
+      <p>I’m happy to chat about medical AI, few-shot learning, or research collaborations.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:eva.pachetti@proton.me">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/eva-pachetti/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/evapachetti" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="y">2026</span> Eva Pachetti</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
